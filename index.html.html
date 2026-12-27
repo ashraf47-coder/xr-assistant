@@ -1,0 +1,125 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>XR Assistant</title>
+<meta name="apple-mobile-web-app-title" content="XR Assistant">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="claude:search" content="An iPhone XR software helper. Check your iOS version, Apple Watch pairing compatibility, and follow update, recovery and troubleshooting steps.">
+<style>
+:root{--bg:#eef1f6;--card:#fff;--ink:#111a2e;--mute:#566079;--line:#d5dbe7;--acc:#2447d8;--ok:#0b7a4b;--no:#b3261e;color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1220;--card:#172036;--ink:#edf1fb;--mute:#a5afc8;--line:#2d3853;--acc:#8ea6ff;--ok:#5fd6a0;--no:#ff9a91;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c1220;--card:#172036;--ink:#edf1fb;--mute:#a5afc8;--line:#2d3853;--acc:#8ea6ff;--ok:#5fd6a0;--no:#ff9a91;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:16px}h1{font-size:1.7rem;margin:4px 0}h2{font-size:1.1rem;margin:0 0 8px}
+section{background:var(--card);border-radius:16px;padding:16px;margin:12px 0}p{margin:8px 0}small{color:var(--mute)}
+nav{display:flex;gap:6px}nav button{flex:1;padding:10px 2px}
+button,input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+input,select{width:100%;margin:4px 0 10px}button[aria-pressed=true],.go{background:var(--acc);color:var(--card);border-color:var(--acc)}
+.ceil{display:flex;gap:4px;margin:12px 0}.ceil span{flex:1;text-align:center;padding:8px 0;border-radius:8px;background:var(--acc);color:var(--card);font-weight:700}.ceil span.x{background:none;border:1px dashed var(--line);color:var(--mute)}
+.ok{color:var(--ok);font-weight:600}.no{color:var(--no);font-weight:600}a{color:var(--acc)}li{margin:6px 0}ol,ul{padding-left:20px}summary{font-weight:600;padding:6px 0}[hidden]{display:none}
+body{background:radial-gradient(90% 40% at 50% 0,color-mix(in srgb,var(--acc) 18%,transparent),transparent),var(--bg);min-height:100vh}
+section{border:1px solid var(--line)}nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:2}nav button{font-size:.85rem}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tiles div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}.tiles b{display:block;font-size:1.15rem}
+progress{width:100%;accent-color:var(--acc)}.chk{display:block;padding:6px 0}.chk input{width:auto;margin-right:8px}dt{color:var(--mute);margin-top:8px}dd{margin:0}
+div[id]:not([hidden]){animation:in .25s}@keyframes in{from{opacity:0}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main>
+<h1>XR Assistant</h1><button id="theme">Light or dark</button> <a id="open" href="https://claude.ai/artifact/U9KCTqde3FjQ4rkMo1sSeP" target="_blank" rel="noopener"><b>Open in Safari</b></a><br><small>Apple data checked 27 December 2026. This page doesn’t update itself.</small>
+<nav><button data-t="home">Status</button><button data-t="ios">iOS</button><button data-t="watch">Watch</button><button data-t="fix">Fix</button><button data-t="guide">Guide</button></nav>
+
+<div id="home">
+<div class="tiles" style="margin:12px 0"><div>Your iOS<b id="tv">Not entered</b></div><div>Latest for XR<b>18.7.13</b></div><div>Update status<b id="ts">Unknown</b></div><div>Connection<b id="net"></b></div></div>
+<section><h2>iPhone XR stops at iOS 18</h2>
+<div class="ceil"><span>18</span><span class="x">26</span><span class="x">27</span></div>
+<p>Latest for XR: <b>iOS 18.7.13</b>, released 21 December 2026. iOS 27.3.1 is for iPhone 11 and later, and no setting or profile changes that.</p></section>
+<section><h2>Check your phone</h2><p id="det"></p>
+<label>Installed version (Settings › General › About)<input id="ver" inputmode="decimal" placeholder="18.7.12"></label>
+<button class="go" id="chk">Check version</button><p id="res" role="status"></p></section>
+<section><h2>Your check history</h2><ul id="hist"></ul><button id="clr">Clear history</button></section>
+</div>
+
+<div id="ios" hidden>
+<section><h2>Can XR install it?</h2><select id="rel"><option value="27">iOS 27.3.1 (21 Dec 2026)</option><option value="26">Any iOS 26 release</option><option value="18">iOS 18.7.13 (21 Dec 2026)</option></select><p id="relres" role="status"></p>
+<a href="https://support.apple.com/en-us/118575" target="_blank" rel="noopener">Apple: how to update iPhone</a><p><small>Apple signs firmware for specific models. A downloaded file, profile or website can’t add XR support.</small></p></section>
+<section><h2>Ready to update?</h2><div id="ready"></div><progress id="bar" max="4" value="0"></progress><p id="bartxt" role="status"></p><small>This tracks your own checklist, not an installation.</small></section>
+<section><h2>Apple security releases for XR</h2><ul><li>18.7.13, 21 Dec 2026</li><li>18.7.12, 9 Nov 2026</li><li>18.7.11, 26 Oct 2026</li><li>18.7.9, 11 May 2026</li><li>18.7.4, 26 Jan 2026</li><li>18.7.3, 12 Dec 2025</li></ul>
+<a href="https://support.apple.com/en-us/100100" target="_blank" rel="noopener">Check Apple for newer releases</a></section>
+</div>
+
+<div id="watch" hidden>
+<section><h2>Will it pair?</h2>
+<label>iPhone<select id="ph"><option value="10,18">XR or XS (iOS 18)</option><option value="8,16">8 or X (iOS 16)</option><option value="11,27">11, SE 2 or later (on iOS 27)</option></select></label>
+<label>Watch<select id="wm"></select></label>
+<label>watchOS on the watch<select id="wos"><option value="0">New or not sure</option><option value="16">9 or earlier</option><option value="17">10</option><option value="18">11</option><option value="26">26</option><option value="27">27</option></select></label>
+<p id="wres" role="status"></p>
+<a href="https://support.apple.com/en-us/118490" target="_blank" rel="noopener">Apple’s compatibility table</a></section>
+<section><h2>Model details</h2><dl id="info"></dl></section>
+<section><h2>All models</h2><input id="q" placeholder="Search, for example Ultra"><div id="db"></div></section>
+<section><h2>Future models</h2><p>XR can’t set up Series 11, SE 3, Ultra 3, Series 12 or Ultra 4. Apple hasn’t published rules for unreleased watches, but don’t expect XR support. Before buying a future iPhone or watch, check Apple’s table.</p></section>
+</div>
+
+<div id="fix" hidden>
+<section><h2>Which model is this?</h2><p>In Settings › General › About, tap Model Number until it starts with A.</p><input id="mn" placeholder="A2105" autocapitalize="characters"><p id="mnres" role="status"></p></section>
+<section><h2>Storage and battery</h2><label>Free storage in GB (Settings › General › iPhone Storage)<input id="gb" inputmode="decimal"></label><label>Battery Maximum Capacity % (Settings › Battery › Battery Health)<input id="bh" inputmode="numeric"></label><p id="sbres" role="status"></p></section>
+<section><h2>What’s wrong?</h2><select id="prob"></select><ol id="steps"></ol></section>
+</div>
+
+<div id="guide" hidden>
+<section><h2>Update safely, on the iPhone only</h2><ol><li>Back up: Settings › your name › iCloud › iCloud Backup › Back Up Now.</li><li>Plug in and join Wi-Fi.</li><li>Open Settings › General › Software Update.</li><li>Choose 18.7.13, or whatever newer iOS 18 release is offered.</li></ol><p><small>iOS verifies Apple’s signature when installing. A web page can’t inspect firmware, so install only from Software Update.</small></p></section>
+<section><h2>Recovery</h2>
+<details><summary>Force restart (keeps data)</summary><p>Press and release Volume Up, then Volume Down, then hold the side button until the Apple logo appears.</p></details>
+<details><summary>Recovery mode (needs a computer)</summary><p>XR can’t be restored wirelessly from another iPhone. Use a borrowed Mac or PC, or go to Apple or an authorised repairer.</p><ol><li>Connect the XR to the computer.</li><li>Press Volume Up, Volume Down, then hold the side button until the computer-and-cable screen appears.</li><li>Choose Update first. Restore erases the phone.</li></ol></details></section>
+<section><h2>Install on your iPhone</h2><ol><li>Open this page’s link in Safari and sign in if asked.</li><li>Tap Share (it may be under the ••• button), then Add to Home Screen, then Add.</li><li>Open it from the new icon. You may need to sign in again, and you need a connection.</li></ol><p><small>Free, with no subscription in the app. Your entries are saved in this browser only.</small></p></section>
+<section><h2>Test this app</h2><ul><li>Enter 18.7.12: it should ask you to update.</li><li>Enter 18.7.13: it should say current.</li><li>Watch tab, XR + Series 10 + new: can pair.</li><li>Change the watch’s watchOS to 26: can’t pair.</li><li>XR + Series 11: can’t pair.</li><li>iOS tab: iOS 27.3.1 shows Not compatible; ticking all four items fills the bar.</li><li>Fix tab: model A2105 is recognised as XR.</li><li>Reload: history remains. If it doesn’t, Safari may be blocking storage, for example in Private Browsing.</li></ul></section>
+</div>
+</main><script>
+const $=i=>document.getElementById(i),LATEST=[18,7,13];
+function tab(t){['home','ios','watch','fix','guide'].forEach(i=>$(i).hidden=i!==t);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));tab('home');
+const ua=navigator.userAgent,sz=[screen.width,screen.height].sort((a,b)=>a-b).join('x');
+$('det').textContent=!/iPhone/.test(ua)?'This browser doesn’t identify as an iPhone.':(sz==='414x896'&&devicePixelRatio===2?'Screen matches an iPhone XR or 11.':'Screen doesn’t match XR’s standard display (Display Zoom can cause this).')+' Safari can’t confirm the model or exact iOS version. See Settings › General › About.';
+let mem=[];try{mem=JSON.parse(localStorage.getItem('xrh'))||[]}catch(e){}
+function draw(){$('hist').innerHTML='';(mem.length?mem:['No checks yet. Enter your version above.']).forEach(t=>{const l=document.createElement('li');l.textContent=t;$('hist').append(l)})}
+function save(){try{localStorage.setItem('xrh',JSON.stringify(mem))}catch(e){}draw()}draw();
+$('clr').onclick=()=>{mem=[];save()};
+$('chk').onclick=()=>{const v=$('ver').value.trim().replace(/,/g,'.'),r=$('res');
+if(!/^\d{1,2}(\.\d{1,2}){0,2}$/.test(v)){r.className='no';r.textContent='Enter a version such as 18.7.12.';return}
+const p=v.split('.').map(Number);let d=0;for(let i=0;i<3&&!d;i++)d=(p[i]||0)-LATEST[i];
+let m,c='no';if(p[0]>18)m='XR can’t run this version. Check the model name in Settings › General › About.';else if(d<0)m='Update needed: go to Settings › General › Software Update.';else{c='ok';m=d?'Newer than this app’s data. Confirm with Apple’s release list.':'Current as of 27 December 2026.'}
+r.className=c;r.textContent=m;mem=[new Date().toLocaleDateString()+': iOS '+v+'. '+m,...mem].slice(0,10);save()};
+// name, oldest iPhone rank, minimum iOS
+const W=[['Series 12',11,27],['Ultra 4',11,27],['Series 11',11,26],['SE 3',11,26],['Ultra 3',11,26],['Series 10',10,18],['Ultra 2',10,17],['Series 9',10,17],['Ultra (1st)',8,16],['Series 8',8,16],['SE 2',8,16],['Series 7',6.5,15],['Series 6',6.5,14],['SE (1st)',6.5,14],['Series 5',6.5,13],['Series 4 GPS + Cellular',6,12],['Series 4 GPS',5.5,12],['Series 3',6.5,11],['Series 2',5,10],['Series 1',5,10],['1st generation',5,8]];
+const OS=['27 or later', '27 or later', '26 or later', '26 or later', '26 or later', '11 or later', '10 or later', '10 or later', '9 to 26.6.1', '9 to 26.6.1', '9 to 26.6.1', '8 to 26.6.1', '7 to 26.6.1', '7 to 10.6.1', '6 to 10.6.1', '5 to 10.6.1', '5 to 10.6.1', '4 to 8.8.1', '3 to 6.3', '3 to 6.3', '1 to 4.3.2'];
+W.forEach((w,i)=>$('wm').add(new Option('Apple Watch '+w[0],i)));$('wm').value=5;
+function watch(){const[g,os]=$('ph').value.split(',').map(Number),w=W[$('wm').value],o=+$('wos').value,r=$('wres');let m,c='no';
+if(g<w[1]||os<w[2])m='Can’t pair. It needs '+(w[1]===11?'iPhone 11 or later':'a newer iPhone')+' with iOS '+w[2]+' or later.';
+else if(o>os)m='Can’t pair. The watch’s software is too new for iOS '+os+'. watchOS can’t be downgraded.';
+else{c='ok';m='Can pair.'+(o?'':' If it’s used, choose its watchOS version above to confirm.')}
+r.className=c;r.textContent=m;detail($('wm').value)}
+const phone=w=>({11:'iPhone 11',10:'iPhone XS or XR',8:'iPhone 8',6.5:'iPhone 6s',6:'iPhone 6',5.5:'iPhone 5s',5:'iPhone 5'})[w[1]]+' or later';
+function limit(i){const w=W[i];if(w[2]>18)return 'XR can’t set up this watch.';if(i<8)return 'On XR (iOS 18), only a watch still on watchOS 11 or earlier will pair. Some features need a newer iPhone.';if(i<14)return 'A watch updated to watchOS 26 won’t pair with XR.';return 'Older model: check that the apps you need still support it.'}
+function detail(i){const w=W[i];$('info').innerHTML=[['Watch','Apple Watch '+w[0]],['Minimum iPhone',phone(w)],['iOS','iOS '+w[2]+' or later'],['watchOS','watchOS '+OS[i]],['Pairing needs','Bluetooth on, Wi-Fi or cellular, watch charged, and no other owner’s Activation Lock. Cellular plans need a supported carrier, the same as the iPhone’s.'],['Limitation',limit(+i)]].map(x=>'<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>').join('')}
+function list(){const q=$('q').value.toLowerCase();$('db').innerHTML=W.map((w,i)=>w[0].toLowerCase().includes(q)?'<details><summary>'+w[0]+'</summary><p>'+phone(w)+', iOS '+w[2]+'+, watchOS '+OS[i]+'. '+limit(i)+'</p></details>':'').join('')||'<p>No model matches. Check Apple’s table.</p>'}
+$('q').oninput=list;list();
+['ph','wm','wos'].forEach(i=>$(i).onchange=watch);watch();
+const F={'Watch won’t pair':['Check the Watch tab, including the watchOS version.','Update the iPhone. Turn on Wi-Fi and Bluetooth; turn off Airplane Mode.','Charge the watch, keep it close and restart both.','If it asks for someone else’s Apple Account, ask the previous owner to remove it from their account.','If paired elsewhere, ask the owner to unpair it in their Watch app.','Still stuck: contact Apple Support.'],
+'No update appears':['Check your version on the Status tab; you may be current.','Restart and join a different Wi-Fi network.','If a beta is selected under Software Update › Beta Updates, turn it off.','A work or school profile can delay updates. Ask the administrator.'],
+'Update fails or won’t download':['Free storage in Settings › General › iPhone Storage.','Delete the downloaded update there, if listed, and download again.','Plug in, use stable Wi-Fi and restart.'],
+'Unable to verify update':['Connect to a different Wi-Fi network and restart.','Check Settings › General › Date & Time is set automatically.','Delete the downloaded update in iPhone Storage, then download again.'],
+'Unable to check for update':['Test the internet in Safari.','Turn off any VPN, restart, and try again later.'],
+'An error occurred installing':['Restart, charge, and retry from Software Update.','Check free storage.','If it repeats, contact Apple Support before erasing anything.'],
+'Stuck on Apple logo':['Leave it charging for an hour.','Force restart (see Guide).','If that fails, use recovery mode with a computer or visit Apple.']};
+Object.keys(F).forEach(k=>$('prob').add(new Option(k)));
+function fix(){$('steps').innerHTML=F[$('prob').value].map(s=>'<li>'+s+'</li>').join('')}$('prob').onchange=fix;fix();
+
+function status(){let v='';try{v=localStorage.getItem('xrv')||''}catch(e){}$('tv').textContent=v||'Not entered';let t='Unknown',c='';if(v){const p=v.split('.').map(Number);const n=(p[0]||0)*1e4+(p[1]||0)*100+(p[2]||0);if(p[0]>18){t='Check model';c='no'}else if(n<180713){t='Update needed';c='no'}else{t=n>180713?'Newer than data':'Current';c='ok'}}$('ts').textContent=t;$('ts').className=c}
+$('chk').addEventListener('click',()=>{if($('res').textContent.startsWith('Enter'))return;try{localStorage.setItem('xrv',$('ver').value.trim().replace(/,/g,'.'))}catch(e){}status();if($('tv').textContent==='Not entered'){$('tv').textContent=$('ver').value}});
+$('clr').addEventListener('click',()=>{try{localStorage.removeItem('xrv')}catch(e){}status()});status();
+const net=()=>{$('net').textContent=navigator.onLine?'Online':'Offline'};addEventListener('online',net);addEventListener('offline',net);net();
+const rel=()=>{const ok=$('rel').value==='18';$('relres').className=ok?'ok':'no';$('relres').textContent=ok?'Compatible. This is the newest release listed for XR.':'Not compatible. Apple doesn’t offer it for iPhone XR.'};$('rel').onchange=rel;rel();
+['Backed up to iCloud','Plugged in to power','Joined to Wi-Fi','Checked free storage'].forEach(t=>{const l=document.createElement('label');l.className='chk';const c=document.createElement('input');c.type='checkbox';l.append(c,t);$('ready').append(l)});
+const prog=()=>{const n=$('ready').querySelectorAll(':checked').length;$('bar').value=n;$('bartxt').textContent=n+' of 4 done'+(n===4?'. Open Settings › General › Software Update.':'')};$('ready').onchange=prog;prog();
+$('mn').oninput=()=>{const v=$('mn').value.trim().toUpperCase();$('mnres').textContent=!v?'':['A1984','A2105','A2106','A2108'].includes(v)?'This is an iPhone XR.':/^A\d{4}$/.test(v)?'Not an iPhone XR model number. Check what you typed, or search Apple’s Identify your iPhone page.':'Enter A followed by four digits.'};
+const sb=()=>{const g=parseFloat($('gb').value),h=parseFloat($('bh').value),m=[];if(g>=0)m.push(g<5?'Storage is tight: free some space if the update won’t download.':'Storage is likely enough; Software Update will tell you if not.');if(h>100||h<0)m.push('Enter a battery percentage from 0 to 100.');else if(h<80)m.push('Battery health is below 80%: consider Apple battery service.');else if(h)m.push('Battery health is 80% or higher.');$('sbres').textContent=m.join(' ')};$('gb').oninput=$('bh').oninput=sb;
+if(/github\.io$/.test(location.hostname))$('open').href=location.href;
+const th=v=>{document.documentElement.dataset.theme=v;try{localStorage.setItem('xrt',v)}catch(e){}};try{const v=localStorage.getItem('xrt');if(v)th(v)}catch(e){}
+$('theme').onclick=()=>th(document.documentElement.dataset.theme==='dark'?'light':'dark');
+</script></body></html>
